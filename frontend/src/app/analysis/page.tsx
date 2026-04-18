@@ -141,6 +141,8 @@ export default function VideoAnalysis() {
       color: "#e0e0e0",
       fontFamily: "Inter, sans-serif",
       padding: "32px",
+      overflow: "auto",
+      height: "100vh",
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 8 }}>
         <a href="/dashboard" style={{
@@ -158,6 +160,111 @@ export default function VideoAnalysis() {
       <h1 style={{ color: "#378ADD", fontSize: 24, fontWeight: 600, marginBottom: 8 }}>
         Video Safety Analysis
       </h1>
+
+      {/* ── KPI CARDS (TOP SECTION) ───────────────────────────── */}
+      <div style={{ marginBottom: 28 }}>
+        <div style={{
+          fontSize: 13,
+          color: "#6b7280",
+          marginBottom: 14,
+          letterSpacing: 1
+        }}>
+          KEY PERFORMANCE INDICATORS
+        </div>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: 14
+        }}>
+          {[
+            {
+              title: "FRAMES ANALYSED",
+              value: "43",
+              sub: "total processed"
+            },
+            {
+              title: "RL ALERTS RAISED",
+              value: "20",
+              sub: "46.5% alert rate",
+              highlight: true
+            },
+            {
+              title: "CRITICAL EVENTS",
+              value: "6",
+              sub: "10 HIGH risk frames"
+            },
+            {
+              title: "AVG WORKERS / FRAME",
+              value: "1.8",
+              sub: "simultaneous tracked"
+            },
+            {
+              title: "RL PRECISION",
+              value: "75%",
+              sub: "alert accuracy"
+            },
+            {
+              title: "RL RECALL",
+              value: "58%",
+              sub: "danger coverage"
+            },
+            {
+              title: "F1 SCORE",
+              value: "65%",
+              sub: "harmonic mean"
+            },
+            {
+              title: "ACCURACY",
+              value: "63%",
+              sub: "overall correct"
+            }
+          ].map((card, i) => (
+            <div key={i} style={{
+              background: "#0b1220",
+              border: "1px solid #1f2937",
+              borderRadius: 14,
+              padding: "22px",
+              position: "relative"
+            }}>
+              <div style={{
+                fontSize: 11,
+                color: "#6b7280",
+                letterSpacing: 1,
+                marginBottom: 10
+              }}>
+                {card.title}
+              </div>
+
+              <div style={{
+                fontSize: 34,
+                fontWeight: 700,
+                color: "#e5e7eb"
+              }}>
+                {card.value}
+              </div>
+
+              <div style={{
+                fontSize: 12,
+                color: "#6b7280",
+                marginTop: 6
+              }}>
+                {card.sub}
+              </div>
+
+              {/* Highlight bar for alerts */}
+              {card.highlight && (
+                <div style={{
+                  marginTop: 12,
+                  height: 6,
+                  borderRadius: 6,
+                  background: "linear-gradient(90deg, #ff4d4d, #7f1d1d)"
+                }} />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
       <p style={{ color: "#666", marginBottom: 32, fontSize: 14 }}>
         Upload a CCTV video — the PPO agent will classify each frame and generate a safety report.
       </p>
