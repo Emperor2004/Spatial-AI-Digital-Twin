@@ -123,7 +123,7 @@ The project has been developed around an industrial polishing-worker safety scen
 
 ## Contributor
 
-**Om Narayan Pandit**
+**Om Narayan Pandit**, **Nimit Prakash**, **Vedant Shitole**, **Yash Parihar**
 
 ## Repository
 
